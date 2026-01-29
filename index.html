@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IELTS Daily Practice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="src/style.css">
+</head>
+
+<body>
+
+  <div class="page">
+
+    <!-- Header -->
+    <header class="header">
+      <span class="brand">daily practice</span>
+      <div class="header-actions">
+        <button class="icon-btn" onclick="app.showStats()" title="Stats">📊</button>
+        <button class="streak-chip" id="streak-chip">
+          🔥 <span id="streak-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Tab Navigation -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="home" onclick="app.switchTab('home')">Home</button>
+      <button class="tab" data-tab="practice" onclick="app.switchTab('practice')">Practice</button>
+      <button class="tab" data-tab="vocab" onclick="app.switchTab('vocab')">Vocab</button>
+      <button class="tab" data-tab="progress" onclick="app.switchTab('progress')">Progress</button>
+    </nav>
+
+    <!-- HOME TAB -->
+    <main class="content" id="tab-home">
+
+      <section class="greeting-section">
+        <h1 class="greeting" id="greeting">Hey there 👋</h1>
+        <p class="greeting-sub" id="greeting-sub">Ready for your daily practice?</p>
+      </section>
+
+      <!-- Today's Challenge -->
+      <section class="challenge-card" id="challenge-card">
+        <div class="challenge-header">
+          <span class="challenge-label">Today's Challenge</span>
+          <span class="challenge-time" id="challenge-time">~5 min</span>
+        </div>
+
+        <div class="challenge-body">
+          <span class="challenge-icon" id="challenge-icon">🎧</span>
+          <h2 class="challenge-title" id="challenge-title">Listening Exercise</h2>
+          <p class="challenge-desc" id="challenge-desc">Answer 3 quick questions about a short audio clip.</p>
+        </div>
+
+        <button class="primary-btn" id="start-btn" onclick="app.startChallenge()">
+          Start Challenge →
+        </button>
+      </section>
+
+      <!-- Quick Stats -->
+      <section class="quick-stats">
+        <div class="stat-box">
+          <span class="stat-num" id="total-sessions">0</span>
+          <span class="stat-label">Sessions</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" id="words-learned">0</span>
+          <span class="stat-label">Words</span>
+        </div>
+        <div class="stat-box highlight">
+          <span class="stat-num" id="current-streak">0</span>
+          <span class="stat-label">Streak</span>
+        </div>
+      </section>
+
+      <!-- Week Progress -->
+      <section class="week-section">
+        <h3 class="section-title">This Week</h3>
+        <div class="week-bar" id="week-bar"></div>
+      </section>
+
+    </main>
+
+    <!-- PRACTICE TAB -->
+    <main class="content hidden" id="tab-practice">
+
+      <section class="practice-header">
+        <h2 class="section-heading">Practice Exercises</h2>
+        <p class="section-sub">Choose a skill to practice</p>
+      </section>
+
+      <div class="practice-grid">
+        <button class="practice-card" onclick="app.startPractice('listening')">
+          <span class="pc-icon">🎧</span>
+          <span class="pc-title">Listening</span>
+          <span class="pc-desc">Audio comprehension</span>
+          <span class="pc-count" id="listening-count">0 done</span>
+        </button>
+
+        <button class="practice-card" onclick="app.startPractice('reading')">
+          <span class="pc-icon">📖</span>
+          <span class="pc-title">Reading</span>
+          <span class="pc-desc">Passage analysis</span>
+          <span class="pc-count" id="reading-count">0 done</span>
+        </button>
+
+        <button class="practice-card" onclick="app.startPractice('writing')">
+          <span class="pc-icon">✏️</span>
+          <span class="pc-title">Writing</span>
+          <span class="pc-desc">Essay structure</span>
+          <span class="pc-count" id="writing-count">0 done</span>
+        </button>
+
+        <button class="practice-card" onclick="app.startPractice('speaking')">
+          <span class="pc-icon">💬</span>
+          <span class="pc-title">Speaking</span>
+          <span class="pc-desc">Fluency practice</span>
+          <span class="pc-count" id="speaking-count">0 done</span>
+        </button>
+      </div>
+
+    </main>
+
+    <!-- VOCAB TAB -->
+    <main class="content hidden" id="tab-vocab">
+
+      <section class="vocab-header">
+        <h2 class="section-heading">Vocabulary</h2>
+        <p class="section-sub">Build your word power</p>
+      </section>
+
+      <!-- Flashcard -->
+      <div class="flashcard-container">
+        <div class="flashcard" id="flashcard" onclick="app.flipCard()">
+          <div class="card-front">
+            <span class="word" id="vocab-word">ubiquitous</span>
+            <span class="hint">Tap to reveal</span>
+          </div>
+          <div class="card-back">
+            <span class="definition" id="vocab-def">present, appearing, or found everywhere</span>
+            <span class="example" id="vocab-example">"Mobile phones are ubiquitous in modern society."</span>
+          </div>
+        </div>
+
+        <div class="flashcard-actions">
+          <button class="action-btn-secondary" onclick="app.markWord('hard')">😕 Hard</button>
+          <button class="action-btn-secondary" onclick="app.markWord('easy')">👍 Got it</button>
+        </div>
+
+        <div class="vocab-progress">
+          <span id="vocab-progress-text">1 of 10</span>
+        </div>
+      </div>
+
+      <button class="secondary-btn" onclick="app.resetVocab()">Reset Cards</button>
+
+    </main>
+
+    <!-- PROGRESS TAB -->
+    <main class="content hidden" id="tab-progress">
+
+      <section class="progress-header">
+        <h2 class="section-heading">Your Progress</h2>
+        <p class="section-sub">Track your improvement</p>
+      </section>
+
+      <!-- Skill Bars -->
+      <div class="skill-progress-list">
+        <div class="skill-item">
+          <div class="skill-info">
+            <span>🎧 Listening</span>
+            <span class="skill-percent" id="listening-pct">0%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-fill" id="listening-bar" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-info">
+            <span>📖 Reading</span>
+            <span class="skill-percent" id="reading-pct">0%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-fill reading" id="reading-bar" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-info">
+            <span>✏️ Writing</span>
+            <span class="skill-percent" id="writing-pct">0%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-fill writing" id="writing-bar" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-info">
+            <span>💬 Speaking</span>
+            <span class="skill-percent" id="speaking-pct">0%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-fill speaking" id="speaking-bar" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Stats -->
+      <div class="summary-stats">
+        <div class="summary-item">
+          <span class="summary-value" id="total-time">0</span>
+          <span class="summary-label">Minutes Practiced</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-value" id="total-exercises">0</span>
+          <span class="summary-label">Exercises Done</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-value" id="longest-streak">0</span>
+          <span class="summary-label">Longest Streak</span>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- EXERCISE MODAL -->
+    <div class="modal hidden" id="exercise-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <span class="modal-title" id="modal-title">Listening Exercise</span>
+          <button class="close-btn" onclick="app.closeModal()">×</button>
+        </div>
+
+        <div class="modal-body" id="modal-body">
+          <!-- Dynamic content -->
+        </div>
+
+        <div class="modal-footer">
+          <div class="timer" id="timer">⏱️ 0:00</div>
+          <button class="primary-btn" id="modal-action" onclick="app.handleModalAction()">Submit</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p class="footer-text" id="quote">"A little every day adds up."</p>
+    </footer>
+
+  </div>
+
+  <script src="src/main.js"></script>
+</body>
+
+</html>
